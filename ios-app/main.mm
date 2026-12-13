@@ -1,3 +1,4 @@
+#import "background_shaders.h"
 #import <Foundation/Foundation.h>
 
 #include <chrono>
@@ -29,7 +30,7 @@ std::vector<std::string> g_shader_store_seeding;
 class Prototype2App final : public rex::app::TitleApp {
  public:
   Prototype2App() : TitleApp("prototype2", kPPCImageConfig) {
-    prototype2::PreferSynchronousShaderCompilation();
+    prototype2::ConfigureShaders(background_shaders::Enabled(prototype2::kBackgroundByDefault));
   }
 
  protected:
